@@ -10,7 +10,7 @@ Open-source rental-property deal engine for AI agents and humans: **CLI**, **MCP
 
 Site: https://jp903.github.io/msa-scout/ · Contact: jp@msascoutai.com · License: AGPL-3.0-only.
 
-> **Release candidate.** The npm package is not on the public registry yet. Until it is, install from this repo with `npx -y github:jp903/msa-scout mcp` (or see [From source](#from-source)). After npm publish, you can use `npx -y github:jp903/msa-scout mcp`.
+> **Release candidate.** The npm package is not on the public registry yet. Until it is, install from this repo with `npx -y github:jp903/msa-scout mcp` (or see [From source](#from-source)). After npm publish, you can use `npx -y msa-scout@0.4.0-rc.2 mcp`.
 
 ## Quickstart
 
