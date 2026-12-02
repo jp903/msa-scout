@@ -1,0 +1,9 @@
+{
+  "series": "MORTGAGE30US",
+  "title": "30-Year Fixed Rate Mortgage Average in the United States (Freddie Mac PMMS via FRED)",
+  "units": "percent",
+  "date": "2026-11-25",
+  "value": 7.21,
+  "sourceUrl": "https://fred.stlouisfed.org/series/MORTGAGE30US",
+  "retrievedDate": "2026-11-30"
+}

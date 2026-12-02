@@ -1,0 +1,13 @@
+{
+  "_note": "ILLUSTRATIVE ASSUMPTIONS ONLY. Not real listing data or market data. Dallas 75217 (Pleasant Grove) single-family, class C.",
+  "price": 180000,
+  "rent": 1750,
+  "units": 1,
+  "propertyClass": "C",
+  "downPct": 0.25,
+  "rate": 0.07,
+  "termYears": 30,
+  "taxes": 4500,
+  "insurance": 2400,
+  "hoa": 0
+}

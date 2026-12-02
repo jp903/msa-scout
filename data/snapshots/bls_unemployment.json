@@ -1,0 +1,18 @@
+{
+  "retrievedDate": "2026-11-30",
+  "sourceUrl": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
+  "series": {
+    "LAUMT481910000000003": {
+      "title": "Dallas-Fort Worth-Arlington, TX MSA unemployment rate (LAUS, latest, may be preliminary)",
+      "year": "2026",
+      "period": "M09",
+      "value": 4.1
+    },
+    "LNS14000000": {
+      "title": "US unemployment rate, seasonally adjusted (CPS)",
+      "year": "2026",
+      "period": "M10",
+      "value": 4.1
+    }
+  }
+}

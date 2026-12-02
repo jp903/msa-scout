@@ -1,0 +1,40 @@
+# MSA Scout Deal Engine
+
+Version 0.4.0-rc.2.
+
+> Open-source (AGPL-3.0-only) engine for AI agents that helps landlords in all 50 states and DC cut their two biggest controllable costs, property tax and insurance, and check whether a rental cash-flows: landlord_cost_cut, property_tax_check, insurance_estimate, rental_check (cap rate, cash-on-cash, DSCR, 10-year IRR, break-even rent, max offer), HUD FY2027 rents. Estimates only; every result includes assumptions, a disclaimer and a meta block.
+
+## Install
+- MCP (stdio): `npx -y msa-scout@0.4.0-rc.2 mcp` (after publish)
+- Claude Code: `claude mcp add msa-scout -- npx -y msa-scout@0.4.0-rc.2 mcp`
+- CLI: `npx msa-scout@0.4.0-rc.2 landlord-cost-cut --file rental.json`
+- Claude Desktop (claude_desktop_config.json) / Cursor (.cursor/mcp.json): `{ "mcpServers": { "msa-scout": { "command": "npx", "args": ["-y", "msa-scout@0.4.0-rc.2", "mcp"] } } }`
+- Agent Skill: copy skill/msa-scout-deals/ into your agent's skills folder (SKILL.md)
+- Optional env: MSA_SCOUT_ONLINE=1 (live public data); MSA_SCOUT_API_KEY + MSA_SCOUT_HOSTED_URL (paid hosted tier, coming soon, not live; free tools never need a key)
+
+## Tools (start with landlord_cost_cut for cost questions, rental_check for deal questions)
+- landlord_cost_cut: how do I lower property taxes and insurance on my rental? "my insurance renewal went up", "should I sell my rental or hold", "I can't sell without a loss, what can I cut". Ranked actions, a property-tax sensitivity (no insurance dollar range, no combined total), missing inputs
+- property_tax_check: is the value on my tax notice higher than comparable sales, and what could a county review change? "appeal my property tax". ACS rate by ZIP/county/state (owner-occupied; rentals may pay more), appeal rules by state when loaded, neutral DIY vs firm fees
+- insurance_estimate: is my landlord insurance high, how do I lower it? "lower my landlord insurance". NAIC 2023 state average (when the table is installed), FEMA county hazard ratings, flood zone (online with lat/lon), savings levers. Not a quote
+- rental_check: does this rental cash-flow at my price, what is the break-even rent, what is the most I could pay and still meet my hurdles? Missing taxes/insurance are estimated and labeled; also for "sell or hold"
+- analyze_deal: cap rate, cash-on-cash (total cash and down payment only), DSCR, 10-year IRR, comparison with illustrative return targets
+- estimate_rent: what rent for this ZIP and bedrooms? HUD FY2027 baseline for any US ZIP (county FMR fallback, labeled)
+- tax_protest_check: Texas-only property-tax protest math and deadline (property_tax_check covers every state)
+- protest_fee_calculator: each Texas protest option's fee on the same hypothetical savings, alphabetical, no ranking, doing it yourself included
+- score_market, compare_zips: how do market fundamentals look?
+- live_rent_comps: NOT IMPLEMENTED YET (returns a not-implemented result; the paid hosted tier will use it, coming soon)
+- deal_memo: shareable Markdown summary from raw deal inputs or an analyze_deal output
+
+## Docs
+- [README.md](README.md): install, CLI, env var names, data sources
+- [llms-full.txt](llms-full.txt): tool list with example calls
+- [skill/msa-scout-deals/examples.md](skill/msa-scout-deals/examples.md): worked prompts -> calls -> outputs
+- [src/hosted/README.md](src/hosted/README.md): hosted-tier seam and pricing assumptions
+
+## Rules for agents
+- Always show the `assumptions` and `disclaimer` fields.
+- Describe results as estimates, and the return-target comparison as "at or above / below the illustrative targets (not a verdict on keeping or selling)".
+- `null` plus a `missing` note means data was not available; do not fill it in.
+- Insurance output is a benchmark, not a quote. Never tell anyone to switch carriers.
+- Property-tax output is informational: no promised outcome, no firm ranking. Consultant licensing varies by state (for example Texas Occupations Code ch. 1152); confirm deadlines on the official notice.
+- ACS tax rates are for owner-occupied homes; a rental may pay more.

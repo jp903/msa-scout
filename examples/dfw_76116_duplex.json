@@ -1,0 +1,13 @@
+{
+  "_note": "ILLUSTRATIVE ASSUMPTIONS ONLY. Not real listing data or market data. Fort Worth 76116 duplex, class B.",
+  "price": 240000,
+  "rent": 1100,
+  "units": 2,
+  "propertyClass": "B",
+  "downPct": 0.25,
+  "rate": 0.07,
+  "termYears": 30,
+  "taxes": 5800,
+  "insurance": 2600,
+  "hoa": 0
+}

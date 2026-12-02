@@ -1,0 +1,14 @@
+{
+  "_note": "ILLUSTRATIVE ASSUMPTIONS ONLY — anonymized East Texas single-family, Longview area",
+  "zip": "75604",
+  "bedrooms": 3,
+  "price": 160000,
+  "rent": 1550,
+  "units": 1,
+  "propertyClass": "C",
+  "downPct": 0.25,
+  "rate": 0.0721,
+  "termYears": 30,
+  "taxes": 3600,
+  "hoa": 0
+}

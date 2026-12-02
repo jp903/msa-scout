@@ -1,0 +1,20 @@
+{
+  "retrievedDate": "2026-12-01",
+  "note": "County-level appeal deadlines that refine the state rule in appeal_rules.json. Each entry has a source URL and retrieved date. Confirm on your official notice; MSA Scout does not file, represent you, or advise on the merits.",
+  "counties": {
+    "39049": {
+      "county": "Franklin County",
+      "state": "OH",
+      "appealBody": "Franklin County Board of Revision",
+      "taxYear": 2026,
+      "deadlineText": "Franklin County Board of Revision, tax year 2026: complaints accepted through March 31, 2027 (county auditor, retrieved 2026-12-01)",
+      "deadlineDate": "2027-03-31",
+      "statuteBackground": "Background: Ohio R.C. 5715.19 (general rule: complaint filed with the county auditor on or before March 31 of the ensuing tax year, or the close of collection of the first half of taxes, whichever is later).",
+      "sources": [
+        "https://auditor.franklincountyohio.gov/Real-Estate/Board-of-Revision/Board-of-Revision-FAQ",
+        "https://codes.ohio.gov/ohio-revised-code/section-5715.19"
+      ],
+      "retrievedDate": "2026-12-01"
+    }
+  }
+}

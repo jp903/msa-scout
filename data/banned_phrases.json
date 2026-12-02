@@ -1,0 +1,44 @@
+{
+  "_readme": "Single rule set for the wording guards (scripts/check-wording.ts, src/data/wording.ts, tests, rollout/fulfillment/render_memo.py). Patterns are matched against NORMALIZED text: lowercase, HTML tags removed, runs of whitespace/hyphens/underscores collapsed to one space. Keep the syntax common to JavaScript and Python regular expressions. Lines containing the marker 'wording-allow' (or blocks between 'wording-allow-start' and 'wording-allow-end') are exempt: use it only for explicit 'we do not say' lists.",
+  "allowMarker": "wording-allow",
+  "banned": [
+    { "id": "you-should-buy", "pattern": "\\byou should buy\\b", "label": "you should buy" },
+    { "id": "good-deal", "pattern": "\\bgood deals?\\b", "label": "good deal" },
+    { "id": "guaranteed", "pattern": "\\bguaranteed\\b", "label": "guaranteed" },
+    { "id": "recommend-buying", "pattern": "\\brecommend(?:s|ed|ing)? buying\\b", "label": "recommend buying" },
+    { "id": "investment-advice", "pattern": "\\binvestment advice\\b", "label": "investment advice (allowed only in a negated/disclaimer sentence)", "negatedOk": true },
+    { "id": "switch-to", "pattern": "\\bswitch to\\b", "label": "switch to (insurance output must never tell you to switch)" },
+    { "id": "you-will-win", "pattern": "\\byou will win\\b", "label": "you will win" },
+    { "id": "over-assessed", "pattern": "\\bover ?assessed\\b", "label": "over-assessed (use a neutral gap statement)" },
+    { "id": "file-appeal", "pattern": "\\bfil(?:e|es|ed|ing) (?:an |your |the |a )?appeals?\\b", "label": "file an appeal (describe the county review process instead)" },
+    { "id": "looks-high", "pattern": "\\bif it looks high\\b", "label": "if it looks high" },
+    { "id": "raise-deductible", "pattern": "\\brais(?:e|es|ed|ing) (?:the |your |a )?deductibles?\\b", "label": "raise the deductible (use deductible sensitivity wording)" },
+    { "id": "buy-box-hurdles", "pattern": "\\bbuy ?box (?:hurdles?|defaults?)\\b", "label": "buy-box hurdles/defaults (use illustrative return-target framing)" }
+  ],
+  "combinedTotal": {
+    "_note": "A phrase below within 90 characters of a dollar amount is a combined tax+insurance total.",
+    "windowChars": 90,
+    "phrases": [
+      "\\btotal (?:annual |combined |yearly )?(?:savings?|saving|reduction)\\b",
+      "\\bcombined\\b",
+      "\\btax (?:and|plus|\\+|&) insurance together\\b",
+      "\\bin total (?:you|they|an owner|owners) (?:could|can|would|might|may) (?:save|cut)\\b",
+      "\\b(?:savings?|saving) (?:in total|altogether|overall|combined)\\b",
+      "\\ball in savings?\\b",
+      "\\btogether (?:you|they) (?:could|can|would|might|may) (?:save|cut)\\b",
+      "\\b(?:tax|taxes) (?:and|plus|\\+|&) insurance (?:total|savings?|sum)\\b"
+    ]
+  },
+  "insuranceDollar": {
+    "_note": "Applied to the text of INSURANCE actions only. A user-supplied quote field would be the only exception; none exists.",
+    "patterns": [
+      "\\b(?:save|saves|saving|savings of) (?:up to |about |around |roughly |approximately |as much as )?~?\\$",
+      "\\bcuts? (?:your |the )?premium by\\b",
+      "\\blowers? (?:your |the )?premium by [~$]?\\d",
+      "\\breduces? (?:your |the )?premium by\\b",
+      "\\d+(?:\\.\\d+)? ?(?:%|percent) (?:off|lower|less|cheaper|reduction|discount|savings?)",
+      "\\b(?:up to|as much as|at least) \\d+(?:\\.\\d+)? ?(?:%|percent)",
+      "\\breduces? [^.]{0,80} by [~$]?\\d"
+    ]
+  }
+}

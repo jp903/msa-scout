@@ -1,0 +1,90 @@
+{
+  "name": "msa-scout",
+  "version": "0.4.0-rc.2",
+  "description": "Open-source rental-property engine for AI agents (MCP / CLI / Agent Skill), all 50 states + DC: landlord_cost_cut (lower property tax and insurance), property_tax_check, insurance_estimate, rental_check (cash flow, break-even rent, max offer), HUD FY2027 rents.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "mcpName": "io.github.jp903/msa-scout",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jp903/msa-scout.git"
+  },
+  "homepage": "https://jp903.github.io/msa-scout/",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "real-estate",
+    "rental-property",
+    "cap-rate",
+    "cash-on-cash",
+    "dscr",
+    "irr",
+    "landlord",
+    "property-tax",
+    "agent-skill",
+    "insurance",
+    "landlord-cost-cut",
+    "national"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "msa-scout": "dist/cli.js",
+    "msa-scout-mcp": "dist/mcp.js"
+  },
+  "files": [
+    "dist",
+    "data/*.json",
+    "data/snapshots",
+    "skill",
+    "examples",
+    "llms.txt",
+    "llms-full.txt",
+    "server.json",
+    "glama.json",
+    "README.md",
+    "LICENSE",
+    "SECURITY.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "mcp:smoke": "tsx scripts/mcp-smoke.ts",
+    "check:wording": "tsx scripts/check-wording.ts",
+    "check:secrets": "tsx scripts/check-secrets.ts",
+    "check:spdx": "tsx scripts/check-spdx.ts",
+    "check:pack": "tsx scripts/check-pack.ts",
+    "check:meta": "vitest run tests/meta.test.ts",
+    "check:handoff": "vitest run tests/handoff.test.ts",
+    "check:tax-golden": "vitest run tests/tax-golden.test.ts",
+    "check:ins-golden": "vitest run tests/ins-golden.test.ts",
+    "check": "npm run build && npm test && npm run check:wording && npm run check:secrets && npm run check:spdx && npm run mcp:smoke && npm run check:pack && npm run check:schema && npm run check:skill && npm run check:smithery && npm run check:meta && npm run check:handoff && npm run check:tax-golden && npm run check:ins-golden && npm run check:rental && npm run check:v02 && npm run check:v03 && npm run check:hosted",
+    "check:schema": "tsx scripts/check-schema.ts",
+    "check:skill": "tsx scripts/check-skill.ts",
+    "check:smithery": "tsx scripts/check-smithery.ts",
+    "check:rental": "vitest run tests/rental-check.test.ts",
+    "check:v02": "vitest run tests/v02-checks.test.ts",
+    "check:v03": "vitest run tests/v03-checks.test.ts",
+    "check:hosted": "vitest run tests/hosted-stub.test.ts",
+    "hosted:stub": "tsx scripts/hosted-stub.ts",
+    "live:flood": "MSA_SCOUT_ONLINE=1 tsx scripts/live-flood-check.ts",
+    "prepublishOnly": "node scripts/publish-guard.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "bugs": {
+    "url": "https://github.com/jp903/msa-scout/issues"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "_note": "FIXTURE: invented sample rules for tests only. Not real law; never ship as data.",
+  "states": {
+    "FL": {
+      "name": "Florida (FIXTURE)",
+      "appealBody": "FIXTURE value adjustment board",
+      "firstStep": "FIXTURE: contact the property appraiser",
+      "deadlineRule": "FIXTURE: 25 days after the TRIM notice mailing date",
+      "assessmentCycle": "FIXTURE: annual",
+      "caps": [{ "name": "FIXTURE non-homestead cap", "appliesTo": "non-homestead", "rule": "FIXTURE: 10% annual cap", "source": "https://example.com/fixture-fl" }],
+      "consultantLicensing": { "required": null, "rule": "FIXTURE", "source": "https://example.com/fixture-fl" },
+      "sources": ["https://example.com/fixture-fl"],
+      "confidence": "FIXTURE"
+    },
+    "OH": {
+      "name": "Ohio (FIXTURE)",
+      "appealBody": "FIXTURE board of revision",
+      "firstStep": "FIXTURE: file a complaint with the county auditor",
+      "deadlineRule": "FIXTURE: by March 31",
+      "assessmentCycle": "FIXTURE: triennial",
+      "caps": [],
+      "consultantLicensing": null,
+      "sources": ["https://example.com/fixture-oh"],
+      "confidence": "FIXTURE"
+    }
+  }
+}

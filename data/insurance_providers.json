@@ -1,0 +1,64 @@
+[
+  {
+    "name": "Steadily",
+    "type": "carrier/MGA, landlord-only",
+    "program": "Partner program: referral link, widget, estimate API (POST /api/v1.3/estimate with address + property_value + api_key), full quote/bind API for licensed partners; reporting API",
+    "payout": "Referral fee per referred property; amount not public (shown in partner portal)",
+    "apiForUnlicensed": "estimate API + referral link appear available to marketplaces/content creators; full quote/bind API for licensed partners",
+    "sourceUrls": [
+      "https://www.steadily.com/partners",
+      "https://www.steadily.com/api",
+      "https://api.steadily.com/redoc"
+    ]
+  },
+  {
+    "name": "Obie",
+    "type": "landlord/investor insurance agency",
+    "program": "Embedded insurance APIs; request access",
+    "payout": "not public",
+    "sourceUrls": [
+      "https://www.obieinsurance.com/api"
+    ]
+  },
+  {
+    "name": "Policygenius",
+    "type": "marketplace/agency",
+    "program": "Affiliate program",
+    "payout": "reported up to $120 per qualifying sale (third-party affiliate directory; unverified, and per-sale fees conflict with TX §4005.053(c)(2) for unlicensed referrers)",
+    "landlordFit": "limited/unclear",
+    "sourceUrls": [
+      "https://1eyeai.com/insurance",
+      "https://affdude.com/insurance-affiliate-programs/"
+    ]
+  },
+  {
+    "name": "Insurify",
+    "type": "comparison marketplace",
+    "program": "Affiliate program (apply)",
+    "payout": "not public",
+    "landlordFit": "unclear",
+    "sourceUrls": [
+      "https://insurify.com/blog/affiliate/"
+    ]
+  },
+  {
+    "name": "Lemonade",
+    "type": "carrier",
+    "program": "Partners program",
+    "payout": "reported ~$15–$35 per qualified lead/sale (third party; unverified)",
+    "landlordFit": "unverified whether Lemonade writes landlord (DP-3) policies in Texas — check before listing",
+    "sourceUrls": [
+      "https://www.lemonade.com/partners-program"
+    ]
+  },
+  {
+    "name": "Hippo",
+    "type": "carrier",
+    "program": "Affiliate (directory listing)",
+    "payout": "$25 per lead, 90-day cookie (third-party directory; unverified)",
+    "landlordFit": "verify Texas landlord availability",
+    "sourceUrls": [
+      "https://www.postaffiliatepro.com/affiliate-program-directory/hippo-affiliate-program/"
+    ]
+  }
+]

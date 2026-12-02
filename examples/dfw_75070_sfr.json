@@ -1,0 +1,13 @@
+{
+  "_note": "ILLUSTRATIVE ASSUMPTIONS ONLY. Not real listing data or market data. McKinney 75070 single-family, class A.",
+  "price": 450000,
+  "rent": 3000,
+  "units": 1,
+  "propertyClass": "A",
+  "downPct": 0.3,
+  "rate": 0.07,
+  "termYears": 30,
+  "taxes": 9000,
+  "insurance": 3200,
+  "hoa": 600
+}

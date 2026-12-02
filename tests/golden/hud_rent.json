@@ -1,0 +1,43 @@
+{
+  "_arithmetic": [
+    "band low = SAFMR x 0.90, band high = SAFMR x 1.10 (engine assumption); SAFMR 3BR read from data/snapshots/hud_fmr_safmr_fy2027_tx.json (FY2027, effective 2026-10-01)",
+    "75217: 1670 x 0.9 = 1503.0 ; x 1.1 = 1837.0000000000002",
+    "75604: 1610 x 0.9 = 1449.0 ; x 1.1 = 1771.0000000000002",
+    "76116: 1960 x 0.9 = 1764.0 ; x 1.1 = 2156.0",
+    "75070: 2690 x 0.9 = 2421.0 ; x 1.1 = 2959.0000000000005"
+  ],
+  "cases": [
+    {
+      "zip": "75217",
+      "bedrooms": 3,
+      "safmr": 1670,
+      "low": 1503.0,
+      "high": 1837.0000000000002,
+      "fiscalYear": "FY2027"
+    },
+    {
+      "zip": "75604",
+      "bedrooms": 3,
+      "safmr": 1610,
+      "low": 1449.0,
+      "high": 1771.0000000000002,
+      "fiscalYear": "FY2027"
+    },
+    {
+      "zip": "76116",
+      "bedrooms": 3,
+      "safmr": 1960,
+      "low": 1764.0,
+      "high": 2156.0,
+      "fiscalYear": "FY2027"
+    },
+    {
+      "zip": "75070",
+      "bedrooms": 3,
+      "safmr": 2690,
+      "low": 2421.0,
+      "high": 2959.0000000000005,
+      "fiscalYear": "FY2027"
+    }
+  ]
+}

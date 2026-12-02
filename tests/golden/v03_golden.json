@@ -1,0 +1,122 @@
+{
+ "rent": {
+  "33602": {
+   "3BR": 3680,
+   "kind": "SAFMR"
+  },
+  "43206": {
+   "3BR": 1990,
+   "kind": "SAFMR"
+  },
+  "30318": {
+   "3BR": 2220,
+   "kind": "SAFMR"
+  },
+  "10001": {
+   "3BR": 5640,
+   "kind": "SAFMR"
+  },
+  "94110": {
+   "3BR": 4400,
+   "kind": "SAFMR"
+  },
+  "75217": {
+   "3BR": 1670,
+   "kind": "SAFMR"
+  },
+  "75604": {
+   "3BR": 1610,
+   "kind": "SAFMR"
+  },
+  "05009": {
+   "3BR": 2038,
+   "kind": "county-FMR"
+  }
+ },
+ "ruralZip": "05009",
+ "tax": {
+  "33602": {
+   "state": "FL",
+   "rate": 0.00788,
+   "level": "zcta",
+   "overPct": 0.10000000000000009,
+   "gapLevel": "gap-10pct-or-more",
+   "savingsMid": 236.4
+  },
+  "43206": {
+   "state": "OH",
+   "rate": 0.01175,
+   "level": "zcta",
+   "overPct": 0.10000000000000009,
+   "gapLevel": "gap-10pct-or-more",
+   "savingsMid": 352.5
+  },
+  "10001": {
+   "state": "NY",
+   "rate": 0.01415,
+   "level": "zcta",
+   "overPct": 0.10000000000000009,
+   "gapLevel": "gap-10pct-or-more",
+   "savingsMid": 424.5
+  },
+  "94110": {
+   "state": "CA",
+   "rate": 0.0069,
+   "level": "zcta",
+   "overPct": 0.10000000000000009,
+   "gapLevel": "gap-10pct-or-more",
+   "savingsMid": 207.0
+  },
+  "30318": {
+   "state": "GA",
+   "rate": 0.00911,
+   "level": "zcta",
+   "overPct": 0.10000000000000009,
+   "gapLevel": "gap-10pct-or-more",
+   "savingsMid": 273.3
+  },
+  "75217": {
+   "state": "TX",
+   "rate": 0.01238,
+   "level": "zcta",
+   "overPct": 0.10000000000000009,
+   "gapLevel": "gap-10pct-or-more",
+   "savingsMid": 371.40000000000003
+  }
+ },
+ "naic": {
+  "FL": {
+   "coverage": 310000,
+   "band": "300-324.9K",
+   "DW": 1818,
+   "HO3": 2424
+  },
+  "OH": {
+   "coverage": 260000,
+   "band": "250-274.9K",
+   "DW": 940,
+   "HO3": 978
+  },
+  "TX": {
+   "coverage": 450000,
+   "band": "450-499.9K",
+   "DW": 2620,
+   "HO3": 3180
+  }
+ },
+ "leversPremium3000": {
+  "bundling": [
+   150.0,
+   300.0,
+   450.0
+  ],
+  "protective-devices": [
+   150.0,
+   375.0,
+   600.0
+  ]
+ },
+ "levers": {
+  "deductibleLow": null
+ }
+}

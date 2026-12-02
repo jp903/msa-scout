@@ -1,0 +1,91 @@
+# MSA Scout Deal Engine (full reference)
+
+Open-source (AGPL-3.0-only). Local use is free and offline-capable. Version 0.4.0-rc.2. Not financial, tax, legal or insurance advice.
+
+## Install
+
+```bash
+npx -y msa-scout@0.4.0-rc.2 mcp                                # MCP stdio server (after publish)
+claude mcp add msa-scout -- npx -y msa-scout@0.4.0-rc.2 mcp    # Claude Code
+npx msa-scout@0.4.0-rc.2 rental-check --file deal.json         # CLI
+```
+
+Claude Desktop / Cursor JSON: `{ "mcpServers": { "msa-scout": { "command": "npx", "args": ["-y", "msa-scout@0.4.0-rc.2", "mcp"] } } }`
+
+Env: `MSA_SCOUT_ONLINE=1` allows live public-data lookups (default offline). Optional: `MSA_SCOUT_API_KEY`, `MASHVISOR_API_KEY` (premium seam), `BLS_API_KEY`, `CENSUS_API_KEY`.
+
+## Result envelope (every tool)
+
+```json
+{ "result": {}, "assumptions": ["..."], "sources": ["https://..."], "disclaimer": "...",
+  "meta": { "engineVersion": "0.4.0-rc.2", "tier": "local-free", "dataFreshness": "...",
+            "upgrade": { "what": "...", "url": "https://www.msascout.com/pricing" },
+            "handoffs": [ { "type": "insurance-quotes", "partners": [], "disclosure": "..." } ] } }
+```
+
+`upgrade` and `handoffs` are optional. `null` plus `missing` means data was unavailable.
+
+## Tools and example calls
+
+### rental_check (start here)
+Does this Texas rental cash-flow at my price, what rent breaks even, and what is the most I could pay and still meet my hurdles?
+```json
+{ "zip": "75604", "bedrooms": 3, "price": 160000, "rent": 1550, "propertyClass": "C", "downPct": 0.25, "rate": 0.0721, "taxes": 3600 }
+```
+Returns `status` ("complete" or "incomplete"), `analysis` (same math as analyze_deal), `breakEvenRent`, `maxOfferAtHurdle` (price, binding hurdle), `dealKiller` (seven one-at-a-time shocks, "most sensitive assumption", whether any single shock moves the result across an illustrative return target), `missingInputs[]`, `estimatedInputs[]` (insurance omitted in Texas -> benchmark band midpoint; rent omitted -> HUD FY2027 SAFMR; rate omitted -> FRED snapshot; each labeled with source and vintage) and a Markdown `memo`. Required: price, taxes, downPct, and rent or zip + bedrooms; anything else missing is listed and the status is "incomplete".
+
+### analyze_deal
+Does this rental cash-flow, and what are its cap rate, cash-on-cash, DSCR and IRR?
+```json
+{ "price": 180000, "rent": 1750, "taxes": 4500, "insurance": 2400, "rate": "7%", "propertyClass": "C" }
+{ "price": 180000, "zip": "75217", "bedrooms": 3, "taxes": 4500, "insurance": 2400, "rate": "7%" }
+```
+The second form uses the HUD SAFMR midpoint as rent and says so in assumptions. Returns `cashOnCash` (total cash invested) and `cashOnCashDownPaymentOnly`. IRR timing: t0 = purchase, annual end-of-year cash flows years 1-10, sale proceeds added at the end of year 10; no mid-year convention, no reserves, no tax effects.
+
+### estimate_rent
+```json
+{ "zip": "75217", "bedrooms": 3 }
+```
+Returns baseline 1670 and band 1503-1837 (HUD FY2027 SAFMR x 0.90-1.10), labeled "HUD (S)AFMR baseline incl. utilities, not a market comp".
+
+### live_rent_comps
+```json
+{ "zip": "75217", "bedrooms": 3 }
+```
+NOT IMPLEMENTED YET: returns `status: "not_implemented"` and `estimate_rent` as the working fallback. No network call.
+
+### score_market / compare_zips
+```json
+{ "msa": "dfw", "rentToPrice": 0.09 }
+{ "zips": [ { "zip": "75217", "rentToPrice": 0.09 }, { "zip": "76116", "rentToPrice": 0.07 } ] }
+```
+
+### insurance_estimate
+```json
+{ "state": "TX", "dwellingCoverage": 310000 }
+```
+Returns a benchmark band 1754-1933 (Steadily TX median vs NAIC TX band average), labeled by population, plus caveats and a neutral provider handoff. Non-TX states return "no sourced benchmark for this state yet".
+
+### tax_protest_check
+```json
+{ "assessedValue": 300000, "marketValueRange": { "low": 260000, "mid": 270000, "high": 280000 }, "taxRate": "2.2%", "homestead": false, "county": "Dallas" }
+```
+Returns savings low/mid/high 440 / 660 / 880, cap warnings, the Tax Code §41.44 deadline text and the appraisal-district source.
+
+### protest_fee_calculator
+```json
+{ "valueReduction": { "low": 20000, "mid": 30000, "high": 40000 }, "taxRate": "2.2%" }
+```
+Rows in alphabetical order (not a ranking), the same hypothetical savings for each: DIY fee 0, O'Connor & Associates fee 330, Ownwell fee 165, Texas Protax fee 264 (mid case). Each row has fee rule, fee basis, minimum fee, source URL, as-of date and `referralSeam: null`.
+
+### deal_memo
+```json
+{ "deal": { "price": 180000, "rent": 1750, "taxes": 4500, "insurance": 2400, "rate": "7%" } }
+{ "deal": { "...": "or a full analyze_deal output" } }
+```
+
+## Behavior rules
+- Show assumptions and disclaimer. Describe the return-target comparison as "at or above / below the illustrative targets (your own targets may differ; not a verdict on keeping or selling)".
+- Insurance: benchmark only; never compare carriers' coverage terms, deductibles or exclusions.
+- Tax: owner-run arithmetic; never say someone should protest; no outcome promises. Texas property tax consulting is regulated (Occupations Code ch. 1152, TDLR); MSA Scout is not a registered consultant and does not represent owners.
+- Referral handoffs are neutral lists; no firm is ranked and no referral agreement exists.

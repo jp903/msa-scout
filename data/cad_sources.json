@@ -1,0 +1,33 @@
+[
+  {
+    "county": "Dallas",
+    "cad": "Dallas Central Appraisal District (DCAD)",
+    "access": "Bulk ZIP downloads (current & certified appraisal data, CSV / fixed format)",
+    "url": "https://gis.dallascad.org/DataProducts.aspx"
+  },
+  {
+    "county": "Tarrant",
+    "cad": "Tarrant Appraisal District (TAD)",
+    "access": "Data downloads: certified/preliminary extracts, pipe-delimited PropertyData files, GIS",
+    "url": "https://www.tad.org/resources/data-downloads"
+  },
+  {
+    "county": "Collin",
+    "cad": "Collin Central Appraisal District",
+    "access": "Open data portal on data.texas.gov (Socrata; OData/SODA API), daily-updated preliminary appraisal dataset",
+    "url": "https://collincad.org/open-data-portal/",
+    "api": "https://data.texas.gov/dataset/Collin-CAD-Appraisal-Data-Preliminary/nne4-8riu"
+  },
+  {
+    "county": "Gregg",
+    "cad": "Gregg Appraisal District",
+    "access": "Downloads page: certified roll/data, parcel shapefiles",
+    "url": "https://gcad.org/downloads/"
+  },
+  {
+    "county": "Upshur",
+    "cad": "Upshur County Appraisal District",
+    "access": "No bulk download found; property search with CSV export of results (verify)",
+    "url": "https://www.upshur-cad.org/"
+  }
+]

@@ -1,0 +1,2 @@
+{"features":[{"attributes":{"OBJECTID":151,"FMR_CODE":"METRO19100M19100","FMR_AREANAME":"Dallas, TX HUD Metro FMR Area","FMR_0BDR":1582,"FMR_1BDR":1648,"FMR_2BDR":1931,"FMR_3BDR":2431,"FMR_4BDR":3091,"Shape__Area":20386983371.92578,"Shape__Length":715689.2430529578}}],
+"_fixtureNote":"Recorded 2026-11-30 from the keyless HUD ArcGIS metro FMR layer (layer 0) with where=FMR_CODE='METRO19100M19100'. 'features' is verbatim; 'fields' omitted."}

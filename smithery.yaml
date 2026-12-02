@@ -1,0 +1,20 @@
+# legacy; Smithery stopped accepting servers Oct 31, 2026 (smithery.ai/future). Not packaged, not submitted.
+# Kept only as harmless metadata (CLAUDE.md v0.4 rules).
+# MSA Scout 0.4.0-rc.2: twelve read-only tools: landlord_cost_cut, property_tax_check, insurance_estimate and rental deal checks (50 states + DC).
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      online:
+        type: boolean
+        default: false
+        description: Allow live public-data lookups (sets MSA_SCOUT_ONLINE=1). Default is offline snapshots only.
+  commandFunction: |-
+    (config) => ({
+      command: 'npx',
+      args: ['-y', 'msa-scout@0.4.0-rc.2', 'mcp'],
+      env: config.online ? { MSA_SCOUT_ONLINE: '1' } : {}
+    })
+  exampleConfig:
+    online: false

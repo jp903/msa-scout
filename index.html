@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MSA Scout — property tax and insurance tools for landlords</title>
+<meta name="description" content="Open-source tool for landlords: property-tax and insurance cost estimates for a rental in any US state, using public data. Informational estimates, not advice. Optional $49 written memo.">
+<style>
+:root{--g:#0b5d4b;--g2:#eef6f3;--ink:#1b1f24;--mut:#555;--line:#cfdcd8;--warn:#fff4d6}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#fff}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+header.hero{background:var(--g2);border-bottom:1px solid var(--line);padding:44px 0 36px}
+h1{font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.15;margin:0 0 14px;color:var(--g)}
+h2{font-size:1.4rem;color:var(--g);margin:0 0 10px}
+h3{font-size:1.05rem;margin:18px 0 6px}
+section{padding:30px 0;border-bottom:1px solid #eee}
+p{margin:0 0 12px}
+.lead{font-size:1.1rem;color:#333}
+.btn{display:inline-block;background:var(--g);color:#fff;text-decoration:none;font-weight:600;padding:13px 22px;border-radius:8px;margin:6px 8px 6px 0}
+.btn.alt{background:#fff;color:var(--g);border:2px solid var(--g)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#fff}
+.card h3{margin:0 0 6px;font-size:1.02rem}
+code,pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem}
+pre{background:#10231f;color:#e6f3ef;padding:12px 14px;border-radius:8px;overflow-x:auto;margin:6px 0 14px}
+.note{background:var(--warn);border:1px solid #e0b84c;border-radius:8px;padding:10px 14px;font-size:.92rem}
+details{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:600}
+.price{font-size:1.8rem;font-weight:700;color:var(--g)}
+.small{font-size:.85rem;color:var(--mut)}
+footer{padding:26px 0 40px;font-size:.85rem;color:var(--mut)}
+.preview{border:2px dashed var(--line);border-radius:10px;padding:14px 16px;background:#fafcfb}
+.terms{background:#fafcfb;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0}
+@media(max-width:520px){.btn{display:block;text-align:center;margin-right:0}}
+</style>
+</head>
+<body>
+
+<header class="hero"><div class="wrap">
+<h1>Property tax and insurance are the two biggest costs a landlord can influence.</h1>
+<p class="lead">MSA Scout is an open-source tool that lines up a rental's property-tax and insurance costs against public data for all 50 states and DC. It gives estimates with sources. It does not give advice or quotes.</p>
+<p><a class="btn" href="#memo">Get the $49 Rental Cost-Cut Memo</a><a class="btn alt" href="#install">Install the free tool</a></p>
+<p class="small">Informational estimates only. No savings are promised.</p>
+</div></header>
+
+<main class="wrap">
+
+<section id="problem">
+<h2>The problem</h2>
+<p>Owners often never check two line items against public data: the <b>property tax bill</b> (rules and deadlines differ by state and county) and the <b>insurance premium</b> (deductibles, coverage amounts and comparison at renewal). Each is a question worth verifying, not a guaranteed saving.</p>
+</section>
+
+<section id="tool">
+<h2>What the free tool does</h2>
+<p>Four tools you can run from an AI assistant or the command line. National coverage: all 50 states and DC. Public data: Census ACS (property-tax rates), HUD Fair Market Rents, FEMA National Risk Index, and cited state statutes and consumer guides.</p>
+<div class="grid">
+<div class="card"><h3>rental_check</h3><p>Does this rental cash-flow at my price? Cash flow, cash-on-cash, break-even rent, and the price at which your own hurdles would be met.</p></div>
+<div class="card"><h3>property_tax_check</h3><p>Is my assessed value out of line with comparable sales? Compares your notice to evidence you supply, shows illustrative arithmetic, the appeal body and the deadline rule for your state and tax year.</p></div>
+<div class="card"><h3>insurance_estimate</h3><p>Which insurance cost questions should I ask? County hazard ratings from FEMA and a list of questions for your own agent. No premium benchmark is shown. Never a quote.</p></div>
+<div class="card"><h3>landlord_cost_cut</h3><p>Which costs are worth verifying, in what order? Ranked questions with a dollar range only where a public source supports one; otherwise labeled as not quantified.</p></div>
+</div>
+<p class="small" style="margin-top:12px">A tool only shows a number if it comes from a cited public source, from your inputs, or a labeled assumption. Missing inputs are listed, never silently guessed.</p>
+</section>
+
+<section id="install">
+<h2>Install</h2>
+<p>Needs Node 20 or newer. No account and no API key. Most data ships with the package; a rent lookup may query a public HUD service. Your inputs are not stored or sent to us.</p>
+<p class="note">The npm package is not on the public npm registry yet. Until it is, install from the public GitHub repo. After npm publish, you can use <code>npx -y msa-scout@0.4.0-rc.2 mcp</code> instead.</p>
+
+<p style="margin-top:16px"><b>Claude Desktop</b>: add to <code>claude_desktop_config.json</code>, then restart:</p>
+<pre>{
+  "mcpServers": {
+    "msa-scout": {
+      "command": "npx",
+      "args": ["-y", "github:jp903/msa-scout", "mcp"]
+    }
+  }
+}</pre>
+
+<p><b>Cursor</b>: add to <code>.cursor/mcp.json</code> (or Settings, MCP):</p>
+<pre>{
+  "mcpServers": {
+    "msa-scout": {
+      "command": "npx",
+      "args": ["-y", "github:jp903/msa-scout", "mcp"]
+    }
+  }
+}</pre>
+
+<p><b>Claude Code</b>: one command:</p>
+<pre>claude mcp add msa-scout -- npx -y github:jp903/msa-scout mcp</pre>
+
+<p><b>Command line</b> (no assistant needed):</p>
+<pre>npx -y github:jp903/msa-scout rental-check --file examples/etx_longview_sfr.json</pre>
+<p class="small">Source and license (AGPL-3.0-only): <a href="https://github.com/jp903/msa-scout">github.com/jp903/msa-scout</a>.</p>
+</section>
+
+<section id="memo">
+<h2>Prefer a finished memo? The $49 Rental Cost-Cut Memo</h2>
+<p>You send your inputs; a person runs the engine, reviews the output and emails you a PDF within 24 hours of payment and a complete intake (48 hours at most). It includes the cash-flow and break-even answers, sensitivity math for tax and insurance, questions to take to the county or a licensed agent, a list of what to verify, and disclosures.</p>
+<p><span class="price">$49</span> <span class="small">one memo, one property. Payment before delivery. Whether sales tax is added depends on where you are.</span></p>
+
+<div class="terms" id="order-terms">
+<p><b>Seller contact (please read before paying):</b> JP, <a href="mailto:jp@msascoutai.com">jp@msascoutai.com</a>.</p>
+<h3>Scope</h3>
+<p>One memo per property, delivered by email as a PDF. After payment, email your property inputs to the address above. Please do not send full tax or insurance documents at checkout.</p>
+<h3>Refunds</h3>
+<p>If the memo is not delivered, you will get a refund on request. The memo is informational, so a tax-board decision, a premium change, or any other outcome is not a basis for a refund.</p>
+<h3>Privacy</h3>
+<p>Property inputs you send are used only to write your memo. They are not sold or shared. Do not include full tax bills or insurance policies at checkout.</p>
+<h3>Terms</h3>
+<p>The memo contains informational estimates only, based on your inputs and cited public data. It is not financial, tax, legal or insurance advice, and not an insurance quote. No savings are promised.</p>
+</div>
+
+<p class="note" id="test-mode-note">Checkout is in Stripe test mode right now, so no real payment will be collected. Test cards work; a live $49 link will replace this when live checkout is ready.</p>
+<p><a class="btn js-stripe-link" href="mailto:jp@msascoutai.com?subject=Rental%20Cost-Cut%20Memo">Get the $49 Rental Cost-Cut Memo</a></p>
+<script src="stripe-link.js"></script>
+<script>
+(function () {
+  var url = window.MSA_SCOUT_PAYMENT_LINK;
+  if (url) {
+    document.querySelectorAll(".js-stripe-link").forEach(function (a) {
+      a.setAttribute("href", url);
+    });
+  }
+  if (window.MSA_SCOUT_PAYMENT_TEST_MODE === false) {
+    var note = document.getElementById("test-mode-note");
+    if (note) note.hidden = true;
+  }
+})();
+</script>
+<p class="small">Questions before you order: <a href="mailto:jp@msascoutai.com">jp@msascoutai.com</a>.</p>
+
+<h3 style="margin-top:22px">Hosted API key <span class="small">(later phase)</span></h3>
+<p>Not available; no signup, no waitlist on this page.</p>
+</section>
+
+<section id="sample">
+<h2>Sample memo preview</h2>
+<div class="preview">
+<p><b>Sample:</b> an anonymized 3-bedroom rental in Columbus, OH 43207. Illustrative inputs, not a real property or customer.</p>
+<ul>
+<li>Model monthly cash flow after debt service: about −$317, on the inputs used. These are model figures, not a verdict on whether to keep or sell.</li>
+<li>Annual tax sensitivity if an assumed value change were accepted, before levy and other adjustments: about $470 to $581 per year. This is arithmetic on the inputs, not a prediction.</li>
+<li>Insurance actions are not quantified; the memo lists questions for a licensed agent and is never a quote. No tax-plus-insurance total is given.</li>
+</ul>
+<p><a href="sample-memo.pdf">Download the sample memo (PDF)</a></p>
+</div>
+</section>
+
+<section id="faq">
+<h2>FAQ</h2>
+<details><summary>Is this advice?</summary><p>No. Everything is an informational estimate based on the inputs you give and the public data cited. It is not financial, tax, legal or insurance advice, and it does not tell you what to do with a property.</p></details>
+<details><summary>Is the insurance number a quote?</summary><p>No. It gives FEMA hazard context and a list of questions to ask your own agent. No insurer is named, no price is offered, and no premium benchmark is shown, because public averages for owner-occupied homes do not validate a landlord quote.</p></details>
+<details><summary>Do I need a tax consultant, and can I use one?</summary><p>You can appeal on your own; doing it yourself costs $0 in fees and takes your time and evidence. If you consider hiring someone, note that tax-consultant licensing varies by state (for example Texas Occupations Code ch. 1152), so check your state's rules. Confirm deadlines on your official notice and county site. Nobody at MSA Scout files, represents you or advises you on the merits.</p></details>
+<details><summary>Will it lower my taxes or premium?</summary><p>It cannot promise that. Figures are estimates from cited sources or your own inputs, and may be reduced by caps, exemptions or insurer rules. An appeal board or insurer makes the actual decision.</p></details>
+<details><summary>Could a rental pay more tax than the public rates suggest?</summary><p>Census ACS effective rates are for owner-occupied homes and include homestead exemptions and caps. A rental may pay more.</p></details>
+<details><summary>Where does the data come from?</summary><p>Census ACS 5-year estimates, HUD Fair Market Rents, FEMA National Risk Index and flood maps, state statutes, county pages and consumer guides. Each output lists its sources. The engine is open source (AGPL-3.0-only).</p></details>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+<p><b>Disclaimer.</b> Informational estimates only, based on the inputs and assumptions listed. Not financial, tax, legal, or insurance advice, and not an offer or quote. Verify all figures independently and consult licensed professionals before making decisions. No savings are guaranteed. No referral relationships exist today; any future one will be disclosed.</p>
+<p>MSA Scout engine is open source under AGPL-3.0-only. <a href="https://github.com/jp903/msa-scout">Source on GitHub</a>. This page has no tracking, no cookies, and no external fonts. A same-origin script only sets the checkout link. Contact: <a href="mailto:jp@msascoutai.com">jp@msascoutai.com</a>.</p>
+</div></footer>
+
+</body>
+</html>

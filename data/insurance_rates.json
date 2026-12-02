@@ -1,0 +1,80 @@
+{
+  "status": "sourced",
+  "retrieved": "2026-11-30",
+  "state": "TX",
+  "note": "Benchmarks only, not quotes. No official Texas landlord (DP-3) average exists (TDI/NAIC).",
+  "naic_tx_dwelling_fire_2023_by_coverage": {
+    "source": "NAIC Dwelling Fire, Homeowners Owner-Occupied... Report, Table 4 (Texas, 2023 data), as tabulated by insurance8020.com (secondary; verify against NAIC PDF https://content.naic.org/sites/default/files/publication-hmr-zu-homeowners-report.pdf)",
+    "sourceUrl": "https://insurance8020.com/blog/texas-landlord-insurance-cost/",
+    "population": "one-family OWNER-OCCUPIED dwelling fire policies (not landlord policies)",
+    "bands": [
+      {
+        "min": 0,
+        "max": 149999,
+        "avgPremium": 866
+      },
+      {
+        "min": 150000,
+        "max": 199999,
+        "avgPremium": 1438
+      },
+      {
+        "min": 250000,
+        "max": 274999,
+        "avgPremium": 1757
+      },
+      {
+        "min": 300000,
+        "max": 324999,
+        "avgPremium": 1933
+      },
+      {
+        "min": 350000,
+        "max": 399999,
+        "avgPremium": 2083
+      },
+      {
+        "min": 400000,
+        "max": 449999,
+        "avgPremium": 2347
+      },
+      {
+        "min": 500000,
+        "max": 599999,
+        "avgPremium": 2855
+      },
+      {
+        "min": 600000,
+        "max": 699999,
+        "avgPremium": 2926
+      },
+      {
+        "min": 700000,
+        "max": 999999,
+        "avgPremium": 3549
+      },
+      {
+        "min": 1000000,
+        "max": null,
+        "avgPremium": 4854
+      }
+    ],
+    "statewideAvg": 1226,
+    "missingBands": "200,000–249,999; 275,000–299,999; 325,000–349,999; 450,000–499,999 not shown in source"
+  },
+  "steadily_tx_sfr_median_2026": {
+    "value": 1754,
+    "population": "Steadily landlord policies, single-family long-term rental, Texas, 2026",
+    "sourceUrl": "https://www.steadily.com/faq/how-much-does-landlord-insurance-cost",
+    "nationalMedian": 1338,
+    "nationalIQR": [
+      1030,
+      1720
+    ]
+  },
+  "tdi_avg_homeowners_2025": {
+    "value": 3489,
+    "population": "owner-occupied homeowners (TDI Statistical Plan)",
+    "sourceUrl": "https://insurance8020.com/blog/texas-landlord-insurance-cost/"
+  }
+}

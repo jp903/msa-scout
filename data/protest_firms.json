@@ -1,0 +1,58 @@
+[
+  {
+    "name": "O'Connor & Associates",
+    "url": "https://www.poconnor.com/",
+    "feeModel": "contingency",
+    "contingencyPct": 0.5,
+    "contingencyPctOver65": 0.25,
+    "minimumFee": null,
+    "flatFee": null,
+    "noSavingsNoFee": true,
+    "autoRenews": true,
+    "feeBasis": "(initial \u2212 final assessed value) \u00d7 prior-year total tax rate, computed WITHOUT regard to exemptions/caps",
+    "referralProgram": "none found",
+    "sourceUrl": "https://www.poconnor.com/wp-content/uploads/2023/06/Our-Terms.pdf",
+    "retrievedDate": "2026-11-30",
+    "sourceQuality": "primary"
+  },
+  {
+    "name": "Ownwell",
+    "url": "https://www.ownwell.com/",
+    "feeModel": "contingency",
+    "contingencyPct": 0.25,
+    "minimumFee": null,
+    "flatFee": null,
+    "noSavingsNoFee": true,
+    "feeBasis": "actual tax-bill savings in the appeal year (exemptions considered)",
+    "referralProgram": "customer refer-a-friend: $20 credit each side (not an affiliate payout)",
+    "sourceUrl": "https://www.ownwell.com/pricing",
+    "retrievedDate": "2026-11-30",
+    "sourceQuality": "primary (Texas 25% confirmed via secondary proptaxlab.com)",
+    "partnerChannel": "partner channel exists; terms not public; no agreement"
+  },
+  {
+    "name": "Texas Protax",
+    "url": "https://texasprotax.com/",
+    "feeModel": "contingency",
+    "contingencyPct": 0.4,
+    "contingencyPctCommercial": 0.3333,
+    "minimumFee": 50,
+    "altFee": "capped/special-use: greater of min, 40% of tax savings, or $2.50 per $1,000 market-value reduction",
+    "noSavingsNoFee": false,
+    "referralProgram": "none found",
+    "sourceUrl": "https://texasprotax.com/faq/",
+    "retrievedDate": "2026-11-30",
+    "sourceQuality": "primary"
+  },
+  {
+    "name": "DIY (owner files Comptroller Form 50-132)",
+    "url": "https://comptroller.texas.gov/taxes/property-tax/",
+    "feeModel": "none",
+    "contingencyPct": 0,
+    "minimumFee": 0,
+    "referralProgram": null,
+    "sourceUrl": "https://comptroller.texas.gov/taxes/property-tax/docs/96-1425.pdf",
+    "retrievedDate": "2026-11-30",
+    "sourceQuality": "primary"
+  }
+]

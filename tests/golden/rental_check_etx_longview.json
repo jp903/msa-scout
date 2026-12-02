@@ -1,0 +1,94 @@
+{
+  "_name": "rental_check_etx_longview",
+  "_arithmetic": [
+    "fixed = taxes + insurance + HOA = 4910.0 (insurance estimated: midpoint of band 866-1754 = 1310.0)",
+    "annual debt service = 9784.300254766811; year-1 NOI = 9121.84; year-1 CF = NOI - DS = -662.460254766811",
+    "break-even rent per unit per month = (fixed + DS) / (units x 12 x (1 - vacancy) x (1 - mgmt - repairs - capex))",
+    "  = (4910.0 + 9784.300254766811) / (1 x 12 x 0.92 x 0.82) = 1623.1773876333082",
+    "max offer: smallest-to-largest linear scan of price in $100 steps; down payment, closing (3%) and loan scale with price; keep the last price where CoC >= 6% AND NPV at 15% >= 0",
+    "shocks: rent x0.9; vacancy +0.05; rate +0.01; taxes x1.2; insurance x1.25; capex +0.05; appreciation 0 (one at a time)"
+  ],
+  "inputs": {
+    "price": 160000,
+    "rent": 1550,
+    "units": 1,
+    "downPct": 0.25,
+    "rate": 0.0721,
+    "taxes": 3600,
+    "insurance": 1310.0,
+    "hoa": 0,
+    "vac": 0.08,
+    "mgmt": 0.08,
+    "rep": 0.05,
+    "cap": 0.05,
+    "ap": 0.03
+  },
+  "cashFlowYear1": -662.460254766811,
+  "cashOnCash": -0.014787059258187745,
+  "irr": 0.08951888243145023,
+  "meetsBuyBox": false,
+  "breakEvenRent": 1623.1773876333082,
+  "maxOfferAtHurdle": 116800,
+  "bindingHurdle": "irr",
+  "shocks": [
+    {
+      "id": "rent-10pct",
+      "cashFlowYear1": -2065.6442547668103,
+      "irr": 0.06512518955520685,
+      "irrChange": -0.024393692876243378,
+      "meetsBuyBox": false,
+      "flipsBuyBox": false
+    },
+    {
+      "id": "vacancy-plus-5pts",
+      "cashFlowYear1": -1425.0602547668113,
+      "irr": 0.0762044599841708,
+      "irrChange": -0.013314422447279428,
+      "meetsBuyBox": false,
+      "flipsBuyBox": false
+    },
+    {
+      "id": "rate-plus-1pt",
+      "cashFlowYear1": -1655.932444564005,
+      "irr": 0.0716702154318386,
+      "irrChange": -0.01784866699961163,
+      "meetsBuyBox": false,
+      "flipsBuyBox": false
+    },
+    {
+      "id": "taxes-plus-20pct",
+      "cashFlowYear1": -1382.460254766811,
+      "irr": 0.07694463956302589,
+      "irrChange": -0.012574242868424346,
+      "meetsBuyBox": false,
+      "flipsBuyBox": false
+    },
+    {
+      "id": "insurance-plus-25pct",
+      "cashFlowYear1": -989.960254766811,
+      "irr": 0.08378431154975241,
+      "irrChange": -0.00573457088169782,
+      "meetsBuyBox": false,
+      "flipsBuyBox": false
+    },
+    {
+      "id": "capex-plus-5pts",
+      "cashFlowYear1": -1518.0602547668113,
+      "irr": 0.07459004553284954,
+      "irrChange": -0.014928836898600695,
+      "meetsBuyBox": false,
+      "flipsBuyBox": false
+    },
+    {
+      "id": "appreciation-0",
+      "cashFlowYear1": -662.460254766811,
+      "irr": 0.018346312589642477,
+      "irrChange": -0.07117256984180775,
+      "meetsBuyBox": false,
+      "flipsBuyBox": false
+    }
+  ],
+  "mostSensitive": "appreciation-0",
+  "mostSensitiveIrrChange": -0.07117256984180775,
+  "anyShockFlips": false
+}
