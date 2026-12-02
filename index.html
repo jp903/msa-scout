@@ -41,7 +41,7 @@ footer{padding:26px 0 40px;font-size:.85rem;color:var(--mut)}
 <h1>Property tax and insurance are the two biggest costs a landlord can influence.</h1>
 <p class="lead">MSA Scout is an open-source tool that lines up a rental's property-tax and insurance costs against public data for all 50 states and DC. It gives estimates with sources. It does not give advice or quotes.</p>
 <p><a class="btn" href="#memo">Get the $49 Rental Cost-Cut Memo</a><a class="btn alt" href="#install">Install the free tool</a></p>
-<p class="small">Informational estimates only. No savings are promised.</p>
+<p class="small"><b>Test mode: no real charges yet.</b> Informational estimates only. No savings are promised.</p>
 </div></header>
 
 <main class="wrap">
@@ -113,8 +113,9 @@ footer{padding:26px 0 40px;font-size:.85rem;color:var(--mut)}
 <p>The memo contains informational estimates only, based on your inputs and cited public data. It is not financial, tax, legal or insurance advice, and not an insurance quote. No savings are promised.</p>
 </div>
 
-<p class="note" id="test-mode-note">Checkout is in Stripe test mode right now, so no real payment will be collected. Test cards work; a live $49 link will replace this when live checkout is ready.</p>
+<p class="note" id="test-mode-note"><b>Test mode: no real charges yet.</b> The checkout button is a Stripe test link, so no real payment will be collected and a completed checkout is not an order.</p>
 <p><a class="btn js-stripe-link" href="mailto:jp@msascoutai.com?subject=Rental%20Cost-Cut%20Memo">Get the $49 Rental Cost-Cut Memo</a></p>
+<p class="small" id="test-mode-under-button">Test mode: no real charges yet.</p>
 <script src="stripe-link.js"></script>
 <script>
 (function () {
@@ -125,8 +126,10 @@ footer{padding:26px 0 40px;font-size:.85rem;color:var(--mut)}
     });
   }
   if (window.MSA_SCOUT_PAYMENT_TEST_MODE === false) {
-    var note = document.getElementById("test-mode-note");
-    if (note) note.hidden = true;
+    ["test-mode-note", "test-mode-under-button"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.hidden = true;
+    });
   }
 })();
 </script>
