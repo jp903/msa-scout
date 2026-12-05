@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>MSA Scout - Run it yourself</title>
+<style>
+:root{--g:#0b5d4b;--g2:#eef6f3;--warn:#fff4d6;--warnb:#c98a00;--grey:#f2f2f2;--ink:#1d2523;--mut:#55615d;--line:#cfd8d4}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#fff}
+header{background:var(--g);color:#fff;padding:18px 16px}
+header h1{margin:0 0 4px;font-size:1.5rem}
+header p{margin:0;max-width:60em}
+main{max-width:1100px;margin:0 auto;padding:12px 16px 40px}
+section{margin:22px 0}
+h2{font-size:1.2rem;color:var(--g);margin:0 0 8px}
+a{color:var(--g)}
+:focus-visible{outline:3px solid #1a73e8;outline-offset:2px}
+.caveats{background:var(--warn);border:2px solid var(--warnb);border-radius:6px;padding:10px 14px;margin:14px 0}
+.caveats h2{color:#6b4a00;font-size:1.05rem}
+.caveats ul{margin:6px 0 0;padding-left:20px}
+.privacy{font-weight:600;color:var(--g)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+.drop{display:block;border:2px dashed var(--g);background:var(--g2);border-radius:8px;padding:18px;text-align:center;cursor:pointer}
+.drop:focus-within,.drop.over{background:#dcefe8}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+button,select,input[type=text]{font:inherit}
+button{background:var(--g);color:#fff;border:0;border-radius:6px;padding:8px 14px;cursor:pointer}
+button.alt{background:#fff;color:var(--g);border:2px solid var(--g)}
+button.link{background:none;color:var(--g);text-decoration:underline;padding:2px 4px;border:0}
+button:disabled{opacity:.5;cursor:not-allowed}
+select,input[type=text]{border:1px solid #8a9a95;border-radius:5px;padding:6px 8px;min-width:0}
+details{border:1px solid var(--line);border-radius:6px;padding:8px 12px;background:#fff}
+summary{cursor:pointer;font-weight:600}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px}
+.form label{display:flex;flex-direction:column;font-size:.9rem;gap:2px}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}
+.map label{display:flex;flex-direction:column;font-size:.9rem;gap:2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.card{background:var(--g2);border-radius:8px;padding:10px 12px}
+.card b{display:block;font-size:1.6rem}
+.card.f{background:var(--warn)}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--g2);font-size:.85rem}
+td.num,th.num{text-align:right}
+.st{display:inline-block;border-radius:4px;padding:1px 6px;font-size:.9rem}
+.st-flagged{background:var(--warn);border:1px solid var(--warnb)}
+.st-no-gap{background:#e3f3e8;border:1px solid #2e7d4f}
+.st-need{background:var(--grey);border:1px solid #888}
+.detail-row td{background:#fafcfb}
+.detail-row.closed{display:none}
+.prompt{color:#8a5a00;font-weight:600}
+.small{font-size:.88rem;color:var(--mut)}
+ul.tight{margin:4px 0;padding-left:20px}
+.msg{min-height:1.4em;font-weight:600}
+.msg.err{color:#a40000}
+.lever{border:1px solid var(--line);border-radius:6px;padding:8px 12px;margin:8px 0}
+footer{border-top:1px solid var(--line);padding:14px 16px;max-width:1100px;margin:0 auto;font-size:.9rem;color:var(--mut)}
+[hidden]{display:none!important}
+@media (max-width:640px){
+  table,thead,tbody,tr,td{display:block}
+  thead{position:absolute;left:-9999px}
+  tr.prop-row{border:1px solid var(--line);border-radius:6px;margin:8px 0 0;padding:4px}
+  td{border:0;padding:3px 6px}
+  td[data-label]::before{content:attr(data-label) ": ";font-weight:600;color:var(--mut)}
+  td.num{text-align:left}
+  tr.detail-row{margin:0 0 8px}
+}
+@media print{
+  header{background:#fff;color:#000;border-bottom:2px solid #000}
+  .noprint,.drop,details.form-d,#step2{display:none!important}
+  .detail-row.closed{display:table-row}
+  tr{break-inside:avoid}
+  .wrap{overflow:visible}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>MSA Scout - Run it yourself</h1>
+  <p>Compare your own value estimate with the county's value for each property, and flag gaps worth raising with the county. Runs in your browser.</p>
+</header>
+<main>
+  <div class="caveats" role="note">
+    <h2>Read this first</h2>
+    <ul>
+      <li>These are estimates only. Not tax or legal advice, not an appraisal, and not a quote.</li>
+      <li>The check only means something if the county value and your own estimate are real numbers. Use the county's market (appraised) value, not a taxable value after exemptions.</li>
+      <li>The 5% level is a labeled assumption used to flag gaps, not a legal standard.</li>
+      <li>Online lookups (county values, rates) and an insurance price benchmark are intentionally left out of this version. Insurance is a checklist only, with no dollar figures.</li>
+      <li>Appeal deadlines vary by state, county and notice: confirm on your official notice.</li>
+    </ul>
+  </div>
+
+  <section id="step1" aria-labelledby="h-step1">
+    <h2 id="h-step1">Step 1 - Add your properties</h2>
+    <p class="privacy">Your data never leaves your browser.</p>
+    <label class="drop" id="drop" for="file-input">
+      <strong>Choose or drop a spreadsheet</strong> (.xlsx, .xls or .csv)
+      <input type="file" id="file-input" accept=".xlsx,.xls,.csv">
+    </label>
+    <div class="row noprint">
+      <button type="button" id="btn-template" class="alt">Download CSV template</button>
+      <button type="button" id="btn-sample" class="alt">Load sample data</button>
+      <button type="button" id="btn-clear" class="alt">Clear everything</button>
+    </div>
+    <div class="msg" id="msg" role="status" aria-live="polite"></div>
+    <details class="form-d noprint">
+      <summary>Or type a property in</summary>
+      <div class="form">
+        <label for="f-address">Address<input type="text" id="f-address" autocomplete="off"></label>
+        <label for="f-zip">ZIP code<input type="text" id="f-zip" inputmode="numeric" maxlength="10" autocomplete="off"></label>
+        <label for="f-county">County (optional, helps if the ZIP spans several)<input type="text" id="f-county" autocomplete="off"></label>
+        <label for="f-owner">Your estimated market value ($)<input type="text" id="f-owner" inputmode="decimal" autocomplete="off"></label>
+        <label for="f-countyvalue">County appraised (market) value ($)<input type="text" id="f-countyvalue" inputmode="decimal" autocomplete="off"></label>
+        <label for="f-tax">Annual property tax ($ per year)<input type="text" id="f-tax" inputmode="decimal" autocomplete="off"></label>
+        <label for="f-insurance">Annual insurance ($ per year)<input type="text" id="f-insurance" inputmode="decimal" autocomplete="off"></label>
+        <label for="f-rent">Monthly rent ($ per month)<input type="text" id="f-rent" inputmode="decimal" autocomplete="off"></label>
+      </div>
+      <div class="row"><button type="button" id="btn-add">Add property</button></div>
+    </details>
+  </section>
+
+  <section id="step2" aria-labelledby="h-step2" hidden>
+    <h2 id="h-step2">Step 2 - How I read your columns</h2>
+    <p class="small">Change any dropdown if I guessed wrong. Results update right away.</p>
+    <div class="row">
+      <label for="header-row">Header row in your file:&nbsp;</label>
+      <select id="header-row"></select>
+      <label for="freq-select">&nbsp;Tax and insurance amounts are:&nbsp;</label>
+      <select id="freq-select">
+        <option value="auto">Auto-detect (monthly or annual)</option>
+        <option value="monthly">All monthly</option>
+        <option value="annual">All annual</option>
+      </select>
+    </div>
+    <div class="map" id="map-grid"></div>
+  </section>
+
+  <section id="step3" aria-labelledby="h-step3">
+    <h2 id="h-step3">Step 3 - Results</h2>
+    <div class="cards" id="summary">
+      <div class="card"><b id="sum-read">0</b>properties read</div>
+      <div class="card"><b id="sum-checked">0</b>checked (gap computed)</div>
+      <div class="card f"><b id="sum-flagged">0</b>flagged at 5% or more</div>
+      <div class="card"><b id="sum-notchecked">0</b>not checked</div>
+    </div>
+    <p class="small" id="sum-reasons"></p>
+    <p id="sum-total"></p>
+    <div class="wrap">
+      <table id="results-table">
+        <thead><tr>
+          <th>Address</th><th>County</th><th class="num">Your estimate</th><th class="num">County value</th>
+          <th class="num">Gap</th><th>Status</th><th class="num">Est. annual tax sensitivity</th><th><span class="noprint">Details</span></th>
+        </tr></thead>
+        <tbody id="results-body"></tbody>
+      </table>
+    </div>
+    <p class="small" id="empty-note">No properties yet. Load a file, load the sample data, or type one in.</p>
+  </section>
+
+  <section id="costcuts" aria-labelledby="h-cuts">
+    <h2 id="h-cuts">Where to look for savings</h2>
+    <div id="cuts-tax"></div>
+    <h3>Insurance checklist</h3>
+    <p class="small">Questions to ask your agent. No dollar figures are shown; every item cites its source.</p>
+    <div id="cuts-ins"></div>
+  </section>
+
+  <div class="row noprint">
+    <button type="button" id="btn-pdf">Download PDF</button>
+    <button type="button" id="btn-print" class="alt">Print</button>
+  </div>
+</main>
+<footer>
+  <p>Your data stays in this browser tab. Nothing is uploaded, stored or tracked. Estimates only - not tax or legal advice, not an appraisal, not a quote.</p>
+  <p><a href="https://jp903.github.io/msa-scout/">Back to MSA Scout</a> &middot; <a href="https://github.com/jp903/msa-scout">Source code</a> (AGPL-3.0)</p>
+</footer>
+<script src="vendor/xlsx.full.min.js"></script>
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="vendor/jspdf.plugin.autotable.min.js"></script>
+<script src="scout.js"></script>
+<script src="report.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

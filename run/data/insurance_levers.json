@@ -1,0 +1,107 @@
+[
+{
+"id": "deductible",
+"action": "Deductible sensitivity: ask your agent for quotes at other deductibles",
+"why": "A higher deductible usually lowers the premium; you pay more out of pocket on a claim.",
+"effort": "low",
+"timing": "At renewal, or ask the agent for a mid-term change.",
+"caveats": [
+"Check the declarations page for separate wind/hail or percentage deductibles.",
+"Keep enough cash to cover the deductible."
+],
+"sourceUrl": "https://www.iii.org/article/12-ways-to-lower-your-homeowners-insurance-costs",
+"sourceName": "Triple-I (Insurance Information Institute), 12 Ways to Lower Your Homeowners Insurance Costs",
+"retrievedDate": "2026-11-30"
+},
+{
+"id": "bundling",
+"action": "Ask about a multi-policy (bundle) discount",
+"why": "Insurers may discount when you buy two or more policies from them.",
+"effort": "low",
+"timing": "At renewal or when shopping.",
+"caveats": [
+"Landlord (dwelling/DP) policies may not qualify for the same bundles as owner-occupied policies; ask the agent."
+],
+"sourceUrl": "https://www.iii.org/article/12-ways-to-lower-your-homeowners-insurance-costs",
+"sourceName": "Triple-I, 12 Ways to Lower Your Homeowners Insurance Costs",
+"retrievedDate": "2026-11-30"
+},
+{
+"id": "protective-devices",
+"action": "Ask about protective-device discounts (smoke detectors, alarms, deadbolts, sprinklers)",
+"why": "Insurers commonly discount for safety and security devices.",
+"effort": "low",
+"timing": "At renewal.",
+"caveats": [
+"Not every system qualifies; discounts vary by insurer and state."
+],
+"sourceUrl": "https://www.iii.org/article/12-ways-to-lower-your-homeowners-insurance-costs",
+"sourceName": "Triple-I, 12 Ways to Lower Your Homeowners Insurance Costs",
+"retrievedDate": "2026-11-30"
+},
+{
+"id": "shop-agent",
+"action": "Get quotes from an independent agent or several insurers",
+"why": "Prices for the same property differ between insurers; a renewal increase is a common reason to compare.",
+"effort": "medium",
+"timing": "30-60 days before renewal.",
+"caveats": [
+"Compare coverage terms and deductibles, not just price."
+],
+"sourceUrl": "https://content.naic.org/article/consumer-insight-searching-homeowners-insurance-policy-tips-get-most-value",
+"sourceName": "NAIC, Searching for a Homeowners Insurance Policy? Tips to Get the Most Value",
+"retrievedDate": "2026-11-30"
+},
+{
+"id": "wind-hail-deductible",
+"action": "Review the wind/hail deductible or exclusion",
+"why": "Policies in storm-prone areas may carry a separate percentage wind/hail deductible; the choice affects the premium.",
+"effort": "low",
+"timing": "At renewal.",
+"caveats": [
+"A higher wind/hail deductible raises your out-of-pocket cost after a storm."
+],
+"sourceUrl": "https://www.iii.org/article/understanding-your-insurance-deductibles",
+"sourceName": "Triple-I, Understanding your insurance deductibles",
+"retrievedDate": "2026-11-30"
+},
+{
+"id": "roof",
+"action": "Check roof age and ask what a roof replacement or roof inspection letter would change",
+"why": "Roof age and condition affect pricing and eligibility; some insurers price older roofs higher or limit roof coverage.",
+"effort": "high",
+"timing": "Before renewal; roof work has its own lead time.",
+"caveats": [
+"Roof replacement is a capital cost; compare it to the premium effect the agent reports."
+],
+"sourceUrl": "https://www.iii.org/article/12-ways-to-lower-your-homeowners-insurance-costs",
+"sourceName": "Triple-I, 12 Ways to Lower Your Homeowners Insurance Costs",
+"retrievedDate": "2026-11-30"
+},
+{
+"id": "coverage-right-size",
+"action": "Right-size dwelling coverage against replacement cost",
+"why": "Premium scales with dwelling coverage; coverage far above (or below) rebuild cost is a mismatch worth checking.",
+"effort": "low",
+"timing": "At renewal.",
+"caveats": [
+"Under-insuring can leave a shortfall after a loss."
+],
+"sourceUrl": "https://content.naic.org/article/consumer-insight-your-annual-insurance-check",
+"sourceName": "NAIC, Your Annual Insurance Check-up",
+"retrievedDate": "2026-11-30"
+},
+{
+"id": "loss-of-rents",
+"action": "Review loss-of-rents (fair rental value) coverage",
+"why": "Confirm the coverage limit matches the rent you would actually lose, rather than paying for more or less than you need.",
+"effort": "low",
+"timing": "At renewal.",
+"caveats": [
+"Coverage terms differ by policy form."
+],
+"sourceUrl": "https://content.naic.org/article/consumer-insight-your-annual-insurance-check",
+"sourceName": "NAIC, Your Annual Insurance Check-up",
+"retrievedDate": "2026-11-30"
+}
+]
