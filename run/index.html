@@ -4,8 +4,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'">
 <link rel="icon" href="data:,">
-<title>MSA Scout - Run it yourself</title>
+<title>MSA Scout - Run it yourself: property tax review and insurance checklist</title>
 <style>
 :root{--g:#0b5d4b;--g2:#eef6f3;--warn:#fff4d6;--warnb:#c98a00;--grey:#f2f2f2;--ink:#1d2523;--mut:#55615d;--line:#cfd8d4}
 *{box-sizing:border-box}
@@ -59,16 +60,36 @@ ul.tight{margin:4px 0;padding-left:20px}
 .msg{min-height:1.4em;font-weight:600}
 .msg.err{color:#a40000}
 .lever{border:1px solid var(--line);border-radius:6px;padding:8px 12px;margin:8px 0}
+.cad-site-link{display:inline-block;margin-top:4px;font-weight:600}
+.firm-county{margin:10px 0}
+.firm p{margin:2px 0}
 footer{border-top:1px solid var(--line);padding:14px 16px;max-width:1100px;margin:0 auto;font-size:.9rem;color:var(--mut)}
+.cad-badge{display:block;font-size:.75rem;color:var(--mut)}
+.cad-box,.cad-fallback{border:1px solid var(--line);border-radius:6px;padding:8px 12px;margin:8px 0;background:#fff}
+.cad-fallback{background:var(--grey)}
+.cad-box dl{margin:4px 0;display:grid;grid-template-columns:max-content 1fr;gap:2px 12px}
+.cad-box dt{font-weight:600;color:var(--mut)}.cad-box dd{margin:0}
+.cad-candidate{display:block;text-align:left;margin:4px 0;background:#fff;color:var(--g);border:2px solid var(--g)}
+#sheet-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px;max-width:100%}
+#sheet-select{max-width:100%}
+.cad-note{color:#6b4a00;font-weight:600}
+.unconfirmed{color:#a40000;font-weight:600}
+.not-used{color:#6b4a00;font-weight:600}
+.accept-row{display:block;margin-top:4px}
+.cad-cand{border-top:1px solid var(--line);padding-top:6px;margin-top:8px}
+table.cad-compare th[scope=row]{background:#fff;font-weight:600;color:var(--mut);white-space:nowrap}
+.cad-box input[type=text],.cad-fallback input[type=text]{min-width:14em}
 [hidden]{display:none!important}
 @media (max-width:640px){
-  table,thead,tbody,tr,td{display:block}
-  thead{position:absolute;left:-9999px}
-  tr.prop-row{border:1px solid var(--line);border-radius:6px;margin:8px 0 0;padding:4px}
-  td{border:0;padding:3px 6px}
-  td[data-label]::before{content:attr(data-label) ": ";font-weight:600;color:var(--mut)}
-  td.num{text-align:left}
-  tr.detail-row{margin:0 0 8px}
+  #results-table,#results-table>thead,#results-table>tbody,#results-table>tbody>tr,#results-table>tbody>tr>td{display:block}
+  #results-table>thead{position:absolute;left:-9999px}
+  #results-table>tbody>tr.prop-row{border:1px solid var(--line);border-radius:6px;margin:8px 0 0;padding:4px}
+  #results-table>tbody>tr>td{border:0;padding:3px 6px}
+  #results-table>tbody>tr>td[data-label]::before{content:attr(data-label) ": ";font-weight:600;color:var(--mut)}
+  #results-table>tbody>tr>td.num{text-align:left}
+  #results-table>tbody>tr.detail-row{margin:0 0 8px}
+  table.cad-compare{font-size:.85rem}
+  table.cad-compare th[scope=row]{white-space:normal}
 }
 @media print{
   header{background:#fff;color:#000;border-bottom:2px solid #000}
@@ -82,23 +103,30 @@ footer{border-top:1px solid var(--line);padding:14px 16px;max-width:1100px;margi
 <body>
 <header>
   <h1>MSA Scout - Run it yourself</h1>
-  <p>Compare your own value estimate with the county's value for each property, and flag gaps worth raising with the county. Runs in your browser.</p>
+  <p>Property tax review and insurance checklist. Compare your own value estimate with the county's value for each property, and flag gaps worth a closer look. Your spreadsheet and addresses are never uploaded.</p>
 </header>
 <main>
   <div class="caveats" role="note">
     <h2>Read this first</h2>
     <ul>
       <li>These are estimates only. Not tax or legal advice, not an appraisal, and not a quote.</li>
-      <li>The check only means something if the county value and your own estimate are real numbers. Use the county's market (appraised) value, not a taxable value after exemptions.</li>
-      <li>The 5% level is a labeled assumption used to flag gaps, not a legal standard.</li>
-      <li>Online lookups (county values, rates) and an insurance price benchmark are intentionally left out of this version. Insurance is a checklist only, with no dollar figures.</li>
-      <li>Appeal deadlines vary by state, county and notice: confirm on your official notice.</li>
+      <li>The check only means something if the county value and your own estimate are real numbers for the same property and tax year. The county value is the appraisal district's market value for that tax year, generally as of January 1. Use it, not an appraised or taxable value after caps and exemptions.</li>
+      <li>The 5% level is a labeled assumption used to flag gaps, not a legal standard. A flag is not a prediction that a protest will succeed; a gap below 5% does not rule out other grounds.</li>
+      <li>Live online lookups (county values, rates) and an insurance price benchmark are intentionally left out of this version; county values can be looked up in appraisal-district files bundled with this page (see below). This version shows the 5% flag and the Texas appeal steps only: no estimated tax savings. Insurance is a checklist only, with no dollar figures.</li>
+      <li>Appeal steps are included for Texas only in this version. Other states get the 5% flag only. Check your notice and confirm the filing deadline with the appraisal district. File promptly; this tool does not calculate your deadline. An informal conference with the appraisal district does not replace filing your protest on time.</li>
     </ul>
   </div>
 
+  <section id="cad-sources" aria-labelledby="h-src">
+    <h2 id="h-src">Where county values come from</h2>
+    <p>This tool ignores county-value columns and looks for a match in the bundled rolls. Your spreadsheet and addresses are never uploaded. This site&#39;s host can see which county file your browser requests (so which county you look up) along with normal web-server request details. Opening a parcel link on a county site shows that parcel&#39;s id to that site, and anything you paste there goes to that site. Downloads, printing and copying are your own actions.</p>
+    <p>An exact match is only a suggestion: it is pre-picked beside your address with its account number, county and tax year, and it feeds nothing until you click Accept on that row. Each suggested match is accepted one row at a time; there is no bulk accept. Any other match waits for your click too. A row whose parcel is not accepted is marked "Not used: not confirmed": any value it shows is for reference only and is not used in any gap, flag or appeal step. In this version the county value comes only from a county record you accept: a spreadsheet column cannot supply it and there is no way to type or paste one. Compare the account number to your notice. Values are the appraisal district's figures for the roll shown (tax year, roll stage and as-of date), not an appraisal and not a later notice.</p>
+    <div id="cad-source-list" class="small"></div>
+  </section>
+
   <section id="step1" aria-labelledby="h-step1">
     <h2 id="h-step1">Step 1 - Add your properties</h2>
-    <p class="privacy">Your data never leaves your browser.</p>
+    <p class="privacy">Your spreadsheet and addresses are never uploaded. This site&#39;s host can see which county file your browser requests (so which county you look up) along with normal web-server request details. Opening a parcel link on a county site shows that parcel&#39;s id to that site, and anything you paste there goes to that site. Downloads, printing and copying are your own actions.</p>
     <label class="drop" id="drop" for="file-input">
       <strong>Choose or drop a spreadsheet</strong> (.xlsx, .xls or .csv)
       <input type="file" id="file-input" accept=".xlsx,.xls,.csv">
@@ -116,7 +144,7 @@ footer{border-top:1px solid var(--line);padding:14px 16px;max-width:1100px;margi
         <label for="f-zip">ZIP code<input type="text" id="f-zip" inputmode="numeric" maxlength="10" autocomplete="off"></label>
         <label for="f-county">County (optional, helps if the ZIP spans several)<input type="text" id="f-county" autocomplete="off"></label>
         <label for="f-owner">Your estimated market value ($)<input type="text" id="f-owner" inputmode="decimal" autocomplete="off"></label>
-        <label for="f-countyvalue">County appraised (market) value ($)<input type="text" id="f-countyvalue" inputmode="decimal" autocomplete="off"></label>
+        <label for="f-owner-year">Tax year of this estimate<select id="f-owner-year"><option value="">Not stated</option></select></label>
         <label for="f-tax">Annual property tax ($ per year)<input type="text" id="f-tax" inputmode="decimal" autocomplete="off"></label>
         <label for="f-insurance">Annual insurance ($ per year)<input type="text" id="f-insurance" inputmode="decimal" autocomplete="off"></label>
         <label for="f-rent">Monthly rent ($ per month)<input type="text" id="f-rent" inputmode="decimal" autocomplete="off"></label>
@@ -127,18 +155,43 @@ footer{border-top:1px solid var(--line);padding:14px 16px;max-width:1100px;margi
 
   <section id="step2" aria-labelledby="h-step2" hidden>
     <h2 id="h-step2">Step 2 - How I read your columns</h2>
-    <p class="small">Change any dropdown if I guessed wrong. Results update right away.</p>
+    <p class="small">Change any dropdown if I guessed wrong. Results update right away. A column that holds a county-side value (county market value, CAD value, appraised, taxable, assessed) is listed below as "Not used".</p>
+    <div id="file-part">
     <div class="row">
+      <span id="sheet-wrap" hidden><label for="sheet-select">Worksheet</label>&nbsp;<select id="sheet-select"></select>&nbsp;&nbsp;</span>
       <label for="header-row">Header row in your file:&nbsp;</label>
       <select id="header-row"></select>
-      <label for="freq-select">&nbsp;Tax and insurance amounts are:&nbsp;</label>
+    </div>
+    <div class="row">
+      <label for="freq-select">Property tax amounts are:&nbsp;</label>
       <select id="freq-select">
-        <option value="auto">Auto-detect (monthly or annual)</option>
+        <option value="none">Not set - choose monthly or annual</option>
+        <option value="monthly">All monthly</option>
+        <option value="annual">All annual</option>
+      </select>
+      <label for="freq-ins-select">&nbsp;Insurance amounts are:&nbsp;</label>
+      <select id="freq-ins-select">
+        <option value="none">Not set - choose monthly or annual</option>
         <option value="monthly">All monthly</option>
         <option value="annual">All annual</option>
       </select>
     </div>
+    <p class="small">A column header that says annual or monthly always wins over these choices. The choices apply to this worksheet only and go back to "Not set" when you load another file, switch worksheets, change the header row, or change the mapped tax or insurance column.</p>
+    </div>
+    <div class="row">
+      <label for="owner-year">Tax year of my own estimates (the column's header year is used when it names exactly one year):&nbsp;</label>
+      <select id="owner-year"><option value="">Not stated</option></select>
+    </div>
+    <p class="small" id="owner-year-note"></p>
+    <div id="owner-confirm-wrap" hidden>
+      <label for="owner-confirm"><input type="checkbox" id="owner-confirm"> This column is my own estimate of each property's market value (not the county's).</label>
+    </div>
+    <p class="small cad-note" id="owner-units-note" hidden></p>
+    <p class="small">A row is flagged only when you have accepted its county record (which carries its own tax year, the year of the loaded county data) and the year of your estimate is known and the same. Otherwise the row says "Not flagged: year unknown/mismatch", shows no flag or appeal steps, and is counted separately in the summary. There is no default year and nothing is assumed. A header that names two or more years, a range or a shorthand such as 2025-2026, 2025/26 or TY25-26 has no usable year: choose the year here. The choice resets to "Not stated" when you load another file, switch worksheets, change the header row, or change any column mapping. A property you type in has its own estimate-year choice on the form.</p>
+    <div id="file-part-2">
+    <div id="unit-preview" aria-live="polite"></div>
     <div class="map" id="map-grid"></div>
+    </div>
   </section>
 
   <section id="step3" aria-labelledby="h-step3">
@@ -146,16 +199,18 @@ footer{border-top:1px solid var(--line);padding:14px 16px;max-width:1100px;margi
     <div class="cards" id="summary">
       <div class="card"><b id="sum-read">0</b>properties read</div>
       <div class="card"><b id="sum-checked">0</b>checked (gap computed)</div>
-      <div class="card f"><b id="sum-flagged">0</b>flagged at 5% or more</div>
+      <div class="card f"><b id="sum-flagged">0</b>at 5% or more above your estimate</div>
       <div class="card"><b id="sum-notchecked">0</b>not checked</div>
     </div>
+    <p id="sum-county" class="small"></p>
     <p class="small" id="sum-reasons"></p>
     <p id="sum-total"></p>
+    <p id="sum-year" class="small cad-note"></p>
     <div class="wrap">
       <table id="results-table">
         <thead><tr>
           <th>Address</th><th>County</th><th class="num">Your estimate</th><th class="num">County value</th>
-          <th class="num">Gap</th><th>Status</th><th class="num">Est. annual tax sensitivity</th><th><span class="noprint">Details</span></th>
+          <th class="num">Gap</th><th>Status</th><th><span class="noprint">Details</span></th>
         </tr></thead>
         <tbody id="results-body"></tbody>
       </table>
@@ -169,6 +224,8 @@ footer{border-top:1px solid var(--line);padding:14px 16px;max-width:1100px;margi
     <h3>Insurance checklist</h3>
     <p class="small">Questions to ask your agent. No dollar figures are shown; every item cites its source.</p>
     <div id="cuts-ins"></div>
+    <div id="protest-firms"></div>
+    <div id="insurance-options"></div>
   </section>
 
   <div class="row noprint">
@@ -177,14 +234,17 @@ footer{border-top:1px solid var(--line);padding:14px 16px;max-width:1100px;margi
   </div>
 </main>
 <footer>
-  <p>Your data stays in this browser tab. Nothing is uploaded, stored or tracked. Estimates only - not tax or legal advice, not an appraisal, not a quote.</p>
+  <p>Your spreadsheet and addresses are never uploaded. This site&#39;s host can see which county file your browser requests (so which county you look up) along with normal web-server request details. Opening a parcel link on a county site shows that parcel&#39;s id to that site, and anything you paste there goes to that site. Downloads, printing and copying are your own actions. Estimates only - not tax or legal advice, not an appraisal, not a quote.</p>
   <p><a href="https://jp903.github.io/msa-scout/">Back to MSA Scout</a> &middot; <a href="https://github.com/jp903/msa-scout">Source code</a> (AGPL-3.0)</p>
 </footer>
 <script src="vendor/xlsx.full.min.js"></script>
 <script src="vendor/jspdf.umd.min.js"></script>
 <script src="vendor/jspdf.plugin.autotable.min.js"></script>
+<script src="locality.js"></script>
 <script src="scout.js"></script>
+<script src="cad.js"></script>
 <script src="report.js"></script>
 <script src="app.js"></script>
+<script src="extras.js"></script>
 </body>
 </html>

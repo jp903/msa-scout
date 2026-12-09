@@ -1,0 +1,44 @@
+{
+ "meta": {
+  "title": "Landlord insurance options",
+  "checked": "2026-12-09",
+  "note": "Links go to each company's own website. No affiliate links. No prices are shown; get a quote from the company.",
+  "disclaimer": "Not an endorsement and not a quote. Coverage and eligibility depend on the property and the insurer."
+ },
+ "options": [
+  {
+   "name": "Steadily",
+   "kind": "Landlord insurance, online quote",
+   "url": "https://www.steadily.com/"
+  },
+  {
+   "name": "State Farm",
+   "kind": "Rental dwelling policy (sold by a State Farm agent)",
+   "url": "https://www.statefarm.com/insurance/rental-properties"
+  },
+  {
+   "name": "Allstate",
+   "kind": "Landlords Package Policy",
+   "url": "https://www.allstate.com/landlord-insurance"
+  },
+  {
+   "name": "Travelers",
+   "kind": "Landlord insurance",
+   "url": "https://www.travelers.com/landlord-insurance"
+  },
+  {
+   "name": "Obie",
+   "kind": "Landlord insurance, online quote",
+   "url": "https://www.obieinsurance.com/landlord"
+  },
+  {
+   "name": "Kin",
+   "kind": "Landlord insurance, online quote",
+   "url": "https://www.kin.com/home-insurance/landlord-insurance/"
+  }
+ ],
+ "reader": {
+  "href": "https://jp903.github.io/msa-scout/policy/",
+  "label": "Read your insurance declarations page"
+ }
+}

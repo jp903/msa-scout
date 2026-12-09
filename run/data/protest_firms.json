@@ -1,0 +1,142 @@
+{
+ "meta": {
+  "title": "Property-tax protest firms by county (Texas)",
+  "checked": "2026-12-09",
+  "ranking": "Firms with a BBB rating checked on 2026-12-09 are listed first, ordered by BBB letter grade. Firms with no public Google or BBB rating found are listed after them as unrated. No Google star rating is shown: none could be read on Google itself on 2026-12-09, and earlier figures came from third-party or firm-reported pages.",
+  "disclaimer": "Not an endorsement. No paid placements. MSA Scout is not paid by any firm listed here and does not rank firms by payment. Check a firm's fees, contract and renewal terms before you sign.",
+  "bbbChecked": "2026-12-09"
+ },
+ "firms": {
+  "ownwell": {
+   "name": "Ownwell",
+   "website": "https://www.ownwell.com/",
+   "bbb": {
+    "rating": "A",
+    "url": "https://www.bbb.org/us/tx/austin/profile/property-tax-consultants/ownwell-0825-1000204347",
+    "checked": "2026-12-09"
+   }
+  },
+  "oconnor": {
+   "name": "O'Connor & Associates",
+   "website": "https://www.poconnor.com/",
+   "bbb": {
+    "rating": "C+",
+    "url": "https://www.bbb.org/us/tx/houston/profile/property-tax-consultants/patrick-oconnor-associates-lp-0915-22001427",
+    "checked": "2026-12-09",
+    "note": "BBB notes a pattern of complaints."
+   }
+  },
+  "lowry": {
+   "name": "Lowry Property Tax Service, Inc.",
+   "website": null,
+   "bbb": {
+    "rating": "A+",
+    "url": "https://www.bbb.org/us/tx/tyler/profile/property-tax-consultants/lowry-property-tax-service-inc-1075-11000867",
+    "checked": "2026-12-09"
+   }
+  },
+  "resolute": {
+   "name": "Resolute Property Tax Solutions",
+   "website": "https://resolutepts.com/",
+   "bbb": {
+    "rating": "A+",
+    "url": "https://www.bbb.org/us/tx/dallas/profile/property-tax-consultants/resolute-property-tax-solutions-0875-90341308",
+    "checked": "2026-12-09"
+   }
+  },
+  "crawford": {
+   "name": "Crawford Property Tax",
+   "website": "https://crawfordpropertytax.com/"
+  },
+  "star": {
+   "name": "S.T.A.R. Tax Protest",
+   "website": "https://startaxprotest.com/"
+  },
+  "taxdrop": {
+   "name": "TaxDrop",
+   "website": "https://www.taxdrop.com/"
+  },
+  "sentinel": {
+   "name": "Sentinel Property Tax Advisors",
+   "website": "https://www.sentinelpta.com/"
+  },
+  "mlp": {
+   "name": "MLP (Tyler / East Texas property tax consulting)",
+   "website": "https://www.mlp-tx.com/services/property-tax-consulting/"
+  },
+  "crest": {
+   "name": "Crest Tax Partners",
+   "website": "https://www.cresttaxpartners.com/"
+  },
+  "affiliated": {
+   "name": "Affiliated Tax Consultants",
+   "website": "https://www.affiliatedtax.com/"
+  },
+  "gil_masters": {
+   "name": "Gil Masters & Associates, Inc.",
+   "website": null
+  }
+ },
+ "counties": {
+  "Gregg": [
+   "ownwell",
+   "oconnor",
+   "crawford",
+   "star",
+   "taxdrop"
+  ],
+  "Upshur": [
+   "ownwell",
+   "oconnor",
+   "crawford",
+   "star"
+  ],
+  "Nacogdoches": [
+   "ownwell",
+   "oconnor",
+   "crawford"
+  ],
+  "Smith": [
+   "lowry",
+   "ownwell",
+   "oconnor",
+   "crawford",
+   "star",
+   "sentinel",
+   "mlp",
+   "crest"
+  ],
+  "Van Zandt": [
+   "ownwell",
+   "oconnor",
+   "crawford",
+   "sentinel"
+  ],
+  "Harrison": [
+   "ownwell",
+   "oconnor",
+   "crawford",
+   "star"
+  ],
+  "Wood": [
+   "ownwell",
+   "oconnor",
+   "crawford",
+   "star"
+  ],
+  "Rusk": [
+   "ownwell",
+   "oconnor",
+   "crawford",
+   "star",
+   "taxdrop",
+   "affiliated"
+  ],
+  "Angelina": [
+   "ownwell",
+   "oconnor",
+   "crawford",
+   "gil_masters"
+  ]
+ }
+}

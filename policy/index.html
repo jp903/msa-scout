@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landlord policy reader</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="policy.css">
+</head>
+<body>
+<div id="persist-note" class="persist-note" role="note">Not insurance advice. Your full policy and your agent control what is covered.</div>
+<header>
+  <a class="back" href="https://jp903.github.io/msa-scout/">Back to MSA Scout</a>
+  <h1>Landlord policy reader</h1>
+  <p class="lead">Drop in your policy declarations PDF. This page lists the limits, deductibles and dates it finds, and questions worth asking your agent.</p>
+  <p class="notice"><strong>This app reads PDFs in your browser and does not upload them.</strong> The site host can see which static files this page requests (the page and its code files), but not your policy.</p>
+</header>
+
+<main>
+  <section aria-labelledby="pick">
+    <h2 id="pick">1. Choose a PDF</h2>
+    <label id="drop" class="drop" for="policy-file">
+      <span>Drop a PDF here, or click to choose one</span>
+      <input id="policy-file" type="file" accept="application/pdf,.pdf">
+    </label>
+    <p class="samples">No policy handy? Try an invented sample:
+      <button type="button" data-sample="A">Sample A (rental, text)</button>
+      <button type="button" data-sample="B">Sample B (DP-3, text)</button>
+      <button type="button" data-sample="C">Sample C (scanned pages: not read)</button>
+      <button type="button" data-sample="E">Sample E (umbrella)</button>
+      <button type="button" data-sample="F">Sample F (auto)</button>
+    </p>
+    <div id="progress-box" hidden>
+      <p id="progress" role="status" aria-live="polite"></p>
+      <progress id="bar" max="100" value="0" aria-label="Reading progress" aria-valuetext="Starting"></progress>
+      <button type="button" id="cancel">Cancel</button>
+    </div>
+    <p id="error" role="alert" hidden></p>
+  </section>
+
+  <section id="results" hidden aria-labelledby="results-heading">
+    <h2 id="results-heading" tabindex="-1">2. What the document says</h2>
+    <div id="incomplete" class="banner" role="alert" hidden></div>
+    <ul id="warnings" class="banner" hidden></ul>
+    <div id="unsupported" class="card" hidden>
+      <h3 id="unsupported-title">Not a property policy</h3>
+      <p id="unsupported-text"></p>
+    </div>
+    <div id="property-panels">
+      <p id="doc-line"></p>
+      <div class="cols">
+        <div><h3>Limits found</h3><ul id="limits"></ul></div>
+        <div><h3>Not found in the pages read</h3><p class="hint">Missing from the pages read does not mean not covered.</p><ul id="not-found"></ul></div>
+      </div>
+      <h3>Questions to ask your agent</h3>
+      <div id="questions"></div>
+    </div>
+    <div id="check-box" hidden>
+      <h3 id="check-heading" tabindex="-1">Check these against your PDF</h3>
+      <p class="hint">Found but not clear enough to show. These are not used in the lists above until you confirm them or enter the value yourself.</p>
+      <ul id="check-list"></ul>
+    </div>
+    <div id="fields-section">
+      <h2 id="fields-heading" tabindex="-1">3. Fields found</h2>
+      <p class="hint">Check each number against your PDF. You can change any value,; the lists above update.</p>
+      <p id="save-status" class="save-status" role="status" aria-live="polite"></p>
+      <table id="fields-table">
+        <thead><tr><th>Field</th><th>Value</th><th>Edit</th></tr></thead>
+        <tbody id="fields-body"></tbody>
+      </table>
+      <p><button type="button" id="toggle-missing" aria-expanded="false" hidden>Show fields not found</button></p>
+    </div>
+    <p><button type="button" id="print">Print this page</button></p>
+    <p class="print-only">Contains information from your policy. Printing or saving to PDF makes a copy.</p>
+  </section>
+</main>
+<footer>
+  <p>Not insurance advice. Confirm with your agent; the policy wording controls. Not a quote, not legal or tax advice. No policy number, carrier name or policy wording is shown.</p>
+  <p>Third-party code in <code>vendor/</code>: pdf.js (see its licence files). This page: AGPL-3.0-only.</p>
+</footer>
+<div class="print-footer" aria-hidden="true">Not insurance advice. Your full policy and your agent control what is covered.</div>
+<script src="limits.js"></script>
+<script src="redact.js"></script>
+<script src="doctype.js"></script>
+<script src="policyparse.js"></script>
+<script type="module" src="policy.js"></script>
+</body>
+</html>
